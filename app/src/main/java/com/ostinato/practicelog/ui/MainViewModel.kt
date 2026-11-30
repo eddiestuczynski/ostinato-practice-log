@@ -1,7 +1,6 @@
 package com.ostinato.practicelog.ui
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.ostinato.practicelog.data.local.PieceCategory
 import com.ostinato.practicelog.data.local.PieceSectionEntity
@@ -1090,18 +1089,5 @@ class MainViewModel(
     override fun onCleared() {
         super.onCleared()
         metronomeEngine.release()
-    }
-}
-
-class MainViewModelFactory(
-    private val repository: PracticeRepository,
-    private val preferences: UserPreferencesRepository
-) : ViewModelProvider.Factory {
-    @Suppress("UNCHECKED_CAST")
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(MainViewModel::class.java)) {
-            return MainViewModel(repository, preferences) as T
-        }
-        throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
     }
 }

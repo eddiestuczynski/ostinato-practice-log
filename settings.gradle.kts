@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Ostinato"
 include(":app")
+include(":desktop")
