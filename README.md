@@ -1,15 +1,18 @@
-# Ostinato — Musician Practice Log for Android & iOS
+# Ostinato — Musician Practice Log for Android, iOS, Desktop & Web
 
 [![iOS Build](https://github.com/eddiestuczynski/ostinato-practice-log/actions/workflows/ios.yml/badge.svg)](https://github.com/eddiestuczynski/ostinato-practice-log/actions/workflows/ios.yml)
+[![Windows Desktop](https://github.com/eddiestuczynski/ostinato-practice-log/actions/workflows/windows.yml/badge.svg)](https://github.com/eddiestuczynski/ostinato-practice-log/actions/workflows/windows.yml)
 
 **Ostinato** is an offline-first practice log for instrumentalists and vocalists, built to structure practice routines, track tempo mastery, maintain connected session notes, and read comfortably on any music stand or stage.
 
-It ships as two native apps that share the same data model, feature set and backup format:
+It ships as four apps that share the same data model, feature set and backup format:
 
 - **Android** — Kotlin + Jetpack Compose (Material 3), Room + DataStore.
 - **iOS / iPadOS** — SwiftUI + SwiftData, targeting iOS 17+, universal for iPhone and iPad.
+- **Windows / macOS / Linux** — Compose Multiplatform Desktop reusing the Android Compose UI, with SQLite JDBC, a properties-file preference store and a `SourceDataLine` metronome.
+- **Web** — a no-build, offline-first browser app with `localStorage` persistence and a Web Audio metronome.
 
-See [`ios/README.md`](ios/README.md) for the iOS build and architecture notes.
+See [`ios/README.md`](ios/README.md), [`desktop/README.md`](desktop/README.md) and [`web/README.md`](web/README.md) for platform build and architecture notes.
 
 ---
 
@@ -65,6 +68,21 @@ See [`ios/README.md`](ios/README.md) for the iOS build and architecture notes.
 - **Build**: Xcode 16+ project, iOS 17.0 deployment target, universal iPhone/iPad
 - **CI**: GitHub Actions builds the app for the iOS Simulator on every `ios/**` change
 
+### Windows / macOS / Linux
+- **UI**: Compose Multiplatform Desktop, sharing the Android Compose screens and view model
+- **Architecture**: the same MVVM `MainViewModel` and `PracticeRepository`, platform abstractions for storage, audio and file pickers
+- **Persistence**: SQLite JDBC (Room-compatible entities and DAO) & a `preferences.properties` file
+- **Audio**: `javax.sound.sampled.SourceDataLine` PCM click synthesis
+- **Packaging**: `jpackage` MSI/EXE on Windows, DMG on macOS, DEB on Linux
+- **CI**: GitHub Actions runs `:desktop:test` and `:desktop:packageMsi` on `windows-latest`
+
+### Web
+- **UI**: vanilla HTML/CSS/JavaScript — no build step, no framework, no CDN
+- **Architecture**: plain global scripts exposing `OstinatoStore`, `OstinatoAnalytics`, `OstinatoMetronome` and `App`
+- **Persistence**: `localStorage` (`ostinato.web.v2`) with the same schema-`v2` JSON backup
+- **Audio**: Web Audio API look-ahead scheduler with accents, subdivisions and swing
+- **Offline**: opens directly from `file://` or any static host; no network calls
+
 ---
 
 ## Getting Started
@@ -98,10 +116,51 @@ Download **`ostinato-3.0.0-debug.apk`** from the **Releases** page on this repos
 The iOS project has no external package dependencies and is built automatically
 by the `iOS Build` GitHub Actions workflow on every change under `ios/**`.
 
+### Windows / macOS / Linux — build from source
+Requires **JDK 17** and the Gradle wrapper.
+
+```bash
+# Run the desktop app
+./gradlew :desktop:run --configure-on-demand
+
+# Run the desktop tests
+./gradlew :desktop:test --configure-on-demand
+
+# Build a native installer
+./gradlew :desktop:packageMsi --configure-on-demand   # Windows MSI + EXE
+./gradlew :desktop:packageDmg --configure-on-demand   # macOS DMG
+./gradlew :desktop:packageDeb --configure-on-demand   # Linux DEB
+```
+
+Installers land in `desktop/build/compose/binaries/main/`. The Windows
+`Windows Desktop` workflow builds an MSI on every desktop-related change. Data is
+stored per user (for example `%APPDATA%\Ostinato` on Windows); see
+[`desktop/README.md`](desktop/README.md).
+
+### Web — run locally
+There is no build step:
+
+```bash
+open web/index.html                    # macOS
+start web\index.html                   # Windows
+xdg-open web/index.html                # Linux
+```
+
+Or serve the folder when testing from another device:
+
+```bash
+cd web
+python3 -m http.server 4173
+# visit http://localhost:4173
+```
+
+All data stays in the browser's `localStorage`; see [`web/README.md`](web/README.md).
+
 ---
 
 ## Cross-platform backups
 
-JSON backups are schema-versioned and byte-compatible between Android and iOS
-(schema `v2`), so practice history, repertoire, routines and preferences can be
-moved between platforms with the in-app export/import controls.
+JSON backups are schema-versioned and byte-compatible across Android, iOS,
+desktop and web (schema `v2`), so practice history, repertoire, routines and
+preferences can be moved between platforms with the in-app export/import
+controls.
