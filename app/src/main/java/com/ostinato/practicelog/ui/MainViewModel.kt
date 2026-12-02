@@ -13,6 +13,7 @@ import com.ostinato.practicelog.data.local.RoutineTemplateItemEntity
 import com.ostinato.practicelog.data.local.RoutineWithItems
 import com.ostinato.practicelog.data.preferences.DarkVariant
 import com.ostinato.practicelog.data.preferences.ThemeMode
+import com.ostinato.practicelog.data.preferences.ThemePalette
 import com.ostinato.practicelog.data.preferences.UserPreferencesRepository
 import com.ostinato.practicelog.data.repository.PracticeRepository
 import com.ostinato.practicelog.util.AnalyticsCalculator
@@ -102,6 +103,9 @@ class MainViewModel(
     val preferredDarkVariant: StateFlow<DarkVariant> = preferences.preferredDarkVariantFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DarkVariant.STAGE_AMBER)
 
+    val themePalette: StateFlow<ThemePalette> = preferences.themePaletteFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ThemePalette.OSTINATO)
+
     val reducedAccents: StateFlow<Boolean> = preferences.reducedAccentsFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
@@ -189,6 +193,10 @@ class MainViewModel(
 
     fun setPreferredDarkVariant(variant: DarkVariant) {
         viewModelScope.launch { preferences.setPreferredDarkVariant(variant) }
+    }
+
+    fun setThemePalette(palette: ThemePalette) {
+        viewModelScope.launch { preferences.setThemePalette(palette) }
     }
 
     fun cycleVisualMode() {

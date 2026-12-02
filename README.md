@@ -24,6 +24,7 @@ See [`ios/README.md`](ios/README.md), [`desktop/README.md`](desktop/README.md) a
 - **Night Mode (OLED Pit Black)**: True `#000000` pitch-black surfaces for zero light bleed in dark orchestra pits and stages.
 - **System Auto**: Automatically follows Android system light/dark mode with your preferred dark variant.
 - **Calm Palette (Default)**: Neutral ink with a single accent per theme — mahogany by day, amber on stage, gold in the pit. The full mahogany/brass/sage colour palette is one switch away under **Settings → Reduced Accents**.
+- **Material 3 Color Palettes**: Pick a seed palette (Mahogany, Amber, Sage, Indigo, Plum, Teal, Rosewood) from the theme options, or enable **Material You** on Android 12+ to match your wallpaper and system accent. Every choice generates matching light and dark Material 3 schemes, including true-black OLED surfaces.
 - **One Type Voice**: A single system sans-serif family with tighter tracking replaces the old serif/sans mix, so headlines, numerals and labels read as one app.
 - **Distraction-Free Music Stand Focus Mode**: Full-screen practice overlay with oversized stopwatch numerals, giant BPM controls, interactive beat indicators, visual screen-edge pulse, and pinned score/session notes readable from 50–80 cm away, plus automatic screen wake-lock while practicing.
 

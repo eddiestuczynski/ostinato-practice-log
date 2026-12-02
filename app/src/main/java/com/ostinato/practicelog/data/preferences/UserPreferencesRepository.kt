@@ -25,6 +25,75 @@ enum class DarkVariant(val label: String) {
     OLED_BLACK("OLED Pit (True Black #000000)")
 }
 
+/**
+ * Material 3 colour palettes users can pick from inside the theme options.
+ *
+ * [OSTINATO] keeps the hand-tuned mahogany / brass / sage schemes. [MATERIAL_YOU]
+ * uses the wallpaper-derived Android 12+ dynamic palette. Every other entry is a
+ * seed colour that Material 3 expands into a full light/dark scheme.
+ */
+enum class ThemePalette(
+    val label: String,
+    val description: String,
+    val seedColorArgb: Long?,
+    val previewColorArgb: List<Long>
+) {
+    OSTINATO(
+        label = "Ostinato",
+        description = "Mahogany, brass and sage — the original practice palette",
+        seedColorArgb = null,
+        previewColorArgb = listOf(0xFF8C3B2B, 0xFF966714, 0xFF286649)
+    ),
+    MATERIAL_YOU(
+        label = "Material You",
+        description = "Matches your wallpaper and system accent on Android 12+",
+        seedColorArgb = null,
+        previewColorArgb = listOf(0xFF6750A4, 0xFF7D5260, 0xFF386A20)
+    ),
+    MAHOGANY(
+        label = "Mahogany",
+        description = "Warm violin varnish red",
+        seedColorArgb = 0xFF8C3B2B,
+        previewColorArgb = listOf(0xFF8C3B2B, 0xFFB05A3C, 0xFF7A2E20)
+    ),
+    AMBER(
+        label = "Amber",
+        description = "Warm stand-lamp glow",
+        seedColorArgb = 0xFFE8A33D,
+        previewColorArgb = listOf(0xFFE8A33D, 0xFFF4B860, 0xFFB26A00)
+    ),
+    SAGE(
+        label = "Sage",
+        description = "Calm studio green",
+        seedColorArgb = 0xFF286649,
+        previewColorArgb = listOf(0xFF286649, 0xFF4F8A6B, 0xFF1D4E37)
+    ),
+    INDIGO(
+        label = "Indigo",
+        description = "Deep evening blue",
+        seedColorArgb = 0xFF4355B9,
+        previewColorArgb = listOf(0xFF4355B9, 0xFF6475D1, 0xFF2C3A8F)
+    ),
+    PLUM(
+        label = "Plum",
+        description = "Rich concert-hall purple",
+        seedColorArgb = 0xFF7D3C98,
+        previewColorArgb = listOf(0xFF7D3C98, 0xFFA566BD, 0xFF5D2875)
+    ),
+    TEAL(
+        label = "Teal",
+        description = "Cool, focused turquoise",
+        seedColorArgb = 0xFF00696D,
+        previewColorArgb = listOf(0xFF00696D, 0xFF2A9295, 0xFF004F52)
+    ),
+    ROSE(
+        label = "Rosewood",
+        description = "Soft rosewood pink",
+        seedColorArgb = 0xFFB3265E,
+        previewColorArgb = listOf(0xFFB3265E, 0xFFD05A86, 0xFF8C1747)
+    )
+}
+
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "ostinato_user_prefs")
 
 class UserPreferencesRepository(private val context: Context) {
@@ -44,6 +113,7 @@ class UserPreferencesRepository(private val context: Context) {
     private object Keys {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val PREFERRED_DARK_VARIANT = stringPreferencesKey("preferred_dark_variant")
+        val THEME_PALETTE = stringPreferencesKey("theme_palette")
         val REDUCED_ACCENTS = booleanPreferencesKey("reduced_accents")
         val KEEP_SCREEN_AWAKE = booleanPreferencesKey("keep_screen_awake")
         val WEEKLY_GOAL_MINUTES = intPreferencesKey("weekly_goal_minutes")
@@ -69,6 +139,11 @@ class UserPreferencesRepository(private val context: Context) {
     val preferredDarkVariantFlow: Flow<DarkVariant> = context.dataStore.data.map { prefs ->
         val raw = prefs[Keys.PREFERRED_DARK_VARIANT] ?: DarkVariant.STAGE_AMBER.name
         runCatching { DarkVariant.valueOf(raw) }.getOrDefault(DarkVariant.STAGE_AMBER)
+    }
+
+    val themePaletteFlow: Flow<ThemePalette> = context.dataStore.data.map { prefs ->
+        val raw = prefs[Keys.THEME_PALETTE] ?: ThemePalette.OSTINATO.name
+        runCatching { ThemePalette.valueOf(raw) }.getOrDefault(ThemePalette.OSTINATO)
     }
 
     /**
@@ -161,6 +236,12 @@ class UserPreferencesRepository(private val context: Context) {
                     ThemeMode.NIGHT_STAGE.name
                 }
             }
+        }
+    }
+
+    suspend fun setThemePalette(palette: ThemePalette) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.THEME_PALETTE] = palette.name
         }
     }
 

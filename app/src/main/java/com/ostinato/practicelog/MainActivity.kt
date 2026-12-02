@@ -81,6 +81,7 @@ fun OstinatoApp(viewModel: MainViewModel) {
 
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val preferredDarkVariant by viewModel.preferredDarkVariant.collectAsStateWithLifecycle()
+    val themePalette by viewModel.themePalette.collectAsStateWithLifecycle()
     val reducedAccents by viewModel.reducedAccents.collectAsStateWithLifecycle()
     val keepScreenAwake by viewModel.keepScreenAwake.collectAsStateWithLifecycle()
     val weeklyGoalMinutes by viewModel.weeklyGoalMinutes.collectAsStateWithLifecycle()
@@ -170,7 +171,8 @@ fun OstinatoApp(viewModel: MainViewModel) {
     OstinatoTheme(
         themeMode = themeMode,
         preferredDarkVariant = preferredDarkVariant,
-        reducedAccents = reducedAccents
+        reducedAccents = reducedAccents,
+        themePalette = themePalette
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -178,10 +180,12 @@ fun OstinatoApp(viewModel: MainViewModel) {
                 OstinatoTopBar(
                     currentThemeMode = themeMode,
                     preferredDarkVariant = preferredDarkVariant,
+                    themePalette = themePalette,
                     weeklyStreak = weeklyStreak,
                     globalInstrumentFilter = globalInstrumentFilter,
                     onSelectThemeMode = viewModel::setThemeMode,
                     onSelectDarkVariant = viewModel::setPreferredDarkVariant,
+                    onSelectThemePalette = viewModel::setThemePalette,
                     onOpenSettings = {
                         settingsStatusMessage = null
                         showSettingsSheet = true
@@ -295,6 +299,7 @@ fun OstinatoApp(viewModel: MainViewModel) {
             SettingsAndDataSheet(
                 themeMode = themeMode,
                 preferredDarkVariant = preferredDarkVariant,
+                themePalette = themePalette,
                 reducedAccents = reducedAccents,
                 keepScreenAwake = keepScreenAwake,
                 globalInstrumentFilter = globalInstrumentFilter,
@@ -304,6 +309,7 @@ fun OstinatoApp(viewModel: MainViewModel) {
                 statusMessage = settingsStatusMessage,
                 onSelectThemeMode = viewModel::setThemeMode,
                 onSelectDarkVariant = viewModel::setPreferredDarkVariant,
+                onSelectThemePalette = viewModel::setThemePalette,
                 onReducedAccentsChange = viewModel::setReducedAccents,
                 onKeepScreenAwakeChange = viewModel::setKeepScreenAwake,
                 onSelectGlobalInstrument = viewModel::setGlobalInstrumentFilter,

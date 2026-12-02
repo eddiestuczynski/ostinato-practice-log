@@ -52,12 +52,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ostinato.practicelog.data.preferences.DarkVariant
 import com.ostinato.practicelog.data.preferences.ThemeMode
+import com.ostinato.practicelog.data.preferences.ThemePalette
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsAndDataSheet(
     themeMode: ThemeMode,
     preferredDarkVariant: DarkVariant,
+    themePalette: ThemePalette,
     reducedAccents: Boolean,
     keepScreenAwake: Boolean,
     globalInstrumentFilter: String,
@@ -67,6 +69,7 @@ fun SettingsAndDataSheet(
     statusMessage: String?,
     onSelectThemeMode: (ThemeMode) -> Unit,
     onSelectDarkVariant: (DarkVariant) -> Unit,
+    onSelectThemePalette: (ThemePalette) -> Unit,
     onReducedAccentsChange: (Boolean) -> Unit,
     onKeepScreenAwakeChange: (Boolean) -> Unit,
     onSelectGlobalInstrument: (String) -> Unit,
@@ -174,6 +177,27 @@ fun SettingsAndDataSheet(
 
                     HorizontalDivider()
 
+                    Text(
+                        text = "Material 3 Color Palette",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Text(
+                        text = "Choose a seed color for the whole app, or let Material You match your wallpaper (Android 12+).",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    ThemePaletteSelector(
+                        selectedPalette = themePalette,
+                        onSelectPalette = onSelectThemePalette
+                    )
+                    Text(
+                        text = themePalette.description,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    HorizontalDivider()
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -185,7 +209,7 @@ fun SettingsAndDataSheet(
                                 style = MaterialTheme.typography.titleMedium
                             )
                             Text(
-                                text = "Neutral ink with a single accent per theme. Turn off for the full mahogany, brass and sage palette.",
+                                text = "Neutral ink with a single accent per palette. Turn off for richer secondary and tertiary colors.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

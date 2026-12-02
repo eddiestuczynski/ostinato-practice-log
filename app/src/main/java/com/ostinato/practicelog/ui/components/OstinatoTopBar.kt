@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Contrast
@@ -42,15 +44,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ostinato.practicelog.data.preferences.DarkVariant
 import com.ostinato.practicelog.data.preferences.ThemeMode
+import com.ostinato.practicelog.data.preferences.ThemePalette
 
 @Composable
 fun OstinatoTopBar(
     currentThemeMode: ThemeMode,
     preferredDarkVariant: DarkVariant,
+    themePalette: ThemePalette,
     weeklyStreak: Int,
     globalInstrumentFilter: String,
     onSelectThemeMode: (ThemeMode) -> Unit,
     onSelectDarkVariant: (DarkVariant) -> Unit,
+    onSelectThemePalette: (ThemePalette) -> Unit,
     onOpenSettings: () -> Unit
 ) {
     var showThemeDialog by remember { mutableStateOf(false) }
@@ -182,7 +187,10 @@ fun OstinatoTopBar(
             onDismissRequest = { showThemeDialog = false },
             title = { Text("Visual Readability Mode") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     Text(
                         text = "Choose high-contrast lighting tailored for bright music stands, dim stages, or pitch-black pits:",
                         style = MaterialTheme.typography.bodyMedium,
@@ -240,6 +248,17 @@ fun OstinatoTopBar(
                             }
                         }
                     }
+
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp))
+                    Text(
+                        text = "Material 3 Color Palette:",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    ThemePaletteSelector(
+                        selectedPalette = themePalette,
+                        onSelectPalette = onSelectThemePalette
+                    )
                 }
             },
             confirmButton = {
