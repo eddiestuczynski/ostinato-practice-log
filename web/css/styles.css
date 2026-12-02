@@ -108,7 +108,10 @@ button { cursor: pointer; }
 a { color: var(--primary); }
 ::selection { background: var(--primary-container); color: var(--on-primary-container); }
 
-.app-shell { display: flex; flex-direction: column; height: 100vh; }
+/* 100dvh tracks the visible viewport as mobile browser toolbars slide in and
+   out, so the fixed bottom tab bar is never left behind the browser chrome.
+   100vh stays as the fallback for browsers without dynamic viewport units. */
+.app-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 
 /* ------------------------------------------------------------------ topbar */
 
@@ -593,18 +596,24 @@ dialog.wide { width: min(820px, calc(100vw - 32px)); }
 }
 
 @media (max-width: 760px) {
-  :root { --rail: 0px; --topbar: 60px; }
+  :root {
+    --rail: 0px;
+    --topbar: 60px;
+    /* Tab bar height including the home-indicator inset. The scroll view uses
+       this so the last card always clears the fixed navigation. */
+    --bottom-nav: calc(76px + env(safe-area-inset-bottom));
+  }
   .rail {
     position: fixed; bottom: 0; left: 0; right: 0; top: auto; width: 100%;
     flex-direction: row; border-right: 0; border-top: 1px solid var(--outline-soft);
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); z-index: 30;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 30;
     justify-content: space-around; overflow: visible;
   }
   .rail-label, .rail-footer, .brand-mark.rail-only { display: none; }
-  .rail-btn { flex-direction: column; gap: 3px; font-size: 10px; padding: 6px 4px; width: auto; flex: 1; }
+  .rail-btn { flex-direction: column; gap: 3px; font-size: 10px; line-height: 1.3; padding: 6px 4px; width: auto; flex: 1; }
   .rail-btn .rail-icon { font-size: 19px; }
   .rail-btn.active { box-shadow: none; }
-  .view { padding: 18px 14px 96px; }
+  .view { padding: 18px 14px calc(var(--bottom-nav) + 28px); }
   .topbar { padding: 0 14px; gap: 10px; }
   .brand { min-width: 0; }
   .brand-sub { display: none; }
