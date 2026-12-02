@@ -89,7 +89,7 @@ See [`ios/README.md`](ios/README.md), [`desktop/README.md`](desktop/README.md) a
 ## Getting Started
 
 ### Android — install pre-built APK
-Download **`ostinato-3.0.0-debug.apk`** from the **Releases** page on this repository (or `dist/` in the source tree) and install it on any Android 8.0+ (`minSdk 26`) device.
+Download **`ostinato-3.0.0-android-beta.2-debug.apk`** from the **Releases** page on this repository (or `dist/` in the source tree) and install it on any Android 8.0+ (`minSdk 26`) device.
 
 ### Android — build from source
 1. Clone this repository and open it in **Android Studio Ladybug (or newer)** with **JDK 17**.
