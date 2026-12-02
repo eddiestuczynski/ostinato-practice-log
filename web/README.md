@@ -64,6 +64,7 @@ Any static file host works — the app only needs the files in this folder.
 ```
 web/
   index.html              app shell and script order
+  assets/ostinato-icon.svg app icon used by the title bar and browser favicon
   css/styles.css          themes, responsive rail, cards, studio, charts, dialogs
   js/utils.js             constants, dates, formatting, CSV/backup helpers
   js/seed.js              the same musician demo library as the Android app
