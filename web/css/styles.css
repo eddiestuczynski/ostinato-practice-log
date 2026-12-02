@@ -614,11 +614,19 @@ dialog.wide { width: min(820px, calc(100vw - 32px)); }
   .rail-btn .rail-icon { font-size: 19px; }
   .rail-btn.active { box-shadow: none; }
   .view { padding: 18px 14px calc(var(--bottom-nav) + 28px); }
-  .topbar { padding: 0 14px; gap: 10px; }
-  .brand { min-width: 0; }
+  .topbar {
+    height: auto; min-height: var(--topbar);
+    padding: 9px 12px; gap: 8px;
+  }
+  .brand { min-width: 0; gap: 9px; }
   .brand-sub { display: none; }
-  .brand-name { font-size: 15px; }
+  .brand-name { font-size: 15px; white-space: nowrap; }
   .streak-chip { display: none; }
+  .topbar-actions { gap: 7px; flex-wrap: nowrap; min-width: 0; }
+  .meta-chip { padding: 6px 9px; gap: 5px; min-width: 0; }
+  .meta-chip .faint { display: none; }
+  .meta-chip select { max-width: 112px; }
+  .topbar-actions .icon-btn { width: 36px; height: 36px; font-size: 16px; }
   .page-title { font-size: 24px; }
   .timer-clock { font-size: 54px; }
   .metronome-grid { grid-template-columns: 1fr; }
@@ -629,6 +637,12 @@ dialog.wide { width: min(820px, calc(100vw - 32px)); }
   .stand-time { font-size: clamp(60px, 22vw, 120px); }
   .view-inner { max-width: 100%; }
   .studio-grid { gap: 12px; }
+}
+
+/* On the narrowest phones the wordmark makes the action row too tight;
+   keep the icon mark and let the controls stay on one line. */
+@media (max-width: 340px) {
+  .brand-name { display: none; }
 }
 
 @media print {
